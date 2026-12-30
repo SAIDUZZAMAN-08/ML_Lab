@@ -1,0 +1,278 @@
+Dataset shape: (4464, 328)
+
+Naive Bayes Model Training...
+Fold accuracies: [0.6901 0.6837 0.6837 0.6869 0.6923 0.6731 0.6827 0.6635 0.7179 0.6571]
+Naive Bayes test accuracy: 0.6910
+Confusion matrix:
+[[179 401]
+ [ 13 747]]
+
+K-Nearest Neighbors Model Training...
+Fold accuracies: [0.9425 0.8946 0.9297 0.9233 0.9231 0.9199 0.9359 0.9071 0.9327 0.8846]
+K-Nearest Neighbors test accuracy: 0.9291
+Confusion matrix:
+[[540  40]
+ [ 55 705]]
+
+XGBoost Model Training...
+Round 1: train loss 0.47555, test loss 0.48188
+Round 2: train loss 0.35470, test loss 0.36571
+Round 3: train loss 0.27916, test loss 0.29324
+Round 4: train loss 0.22860, test loss 0.24454
+Round 5: train loss 0.19139, test loss 0.20804
+Round 6: train loss 0.16614, test loss 0.18375
+Round 7: train loss 0.14704, test loss 0.16535
+Round 8: train loss 0.13308, test loss 0.15263
+Round 9: train loss 0.12204, test loss 0.14216
+Round 10: train loss 0.11280, test loss 0.13279
+Round 11: train loss 0.10537, test loss 0.12750
+Round 12: train loss 0.09964, test loss 0.12124
+Round 13: train loss 0.09497, test loss 0.11713
+Round 14: train loss 0.09181, test loss 0.11428
+Round 15: train loss 0.08852, test loss 0.11218
+Round 16: train loss 0.08554, test loss 0.10955
+Round 17: train loss 0.08349, test loss 0.10744
+Round 18: train loss 0.08187, test loss 0.10752
+Round 19: train loss 0.07988, test loss 0.10657
+Round 20: train loss 0.07692, test loss 0.10549
+Round 21: train loss 0.07591, test loss 0.10468
+Round 22: train loss 0.07480, test loss 0.10380
+Round 23: train loss 0.07350, test loss 0.10309
+Round 24: train loss 0.07214, test loss 0.10317
+Round 25: train loss 0.07104, test loss 0.10322
+Round 26: train loss 0.07038, test loss 0.10238
+Round 27: train loss 0.06938, test loss 0.10150
+Round 28: train loss 0.06815, test loss 0.10124
+Round 29: train loss 0.06769, test loss 0.10050
+Round 30: train loss 0.06733, test loss 0.10015
+Round 31: train loss 0.06642, test loss 0.09951
+Round 32: train loss 0.06576, test loss 0.09912
+Round 33: train loss 0.06505, test loss 0.09916
+Round 34: train loss 0.06474, test loss 0.09864
+Round 35: train loss 0.06433, test loss 0.09843
+Round 36: train loss 0.06399, test loss 0.09801
+Round 37: train loss 0.06336, test loss 0.09819
+Round 38: train loss 0.06172, test loss 0.09939
+Round 39: train loss 0.06039, test loss 0.09869
+Round 40: train loss 0.05974, test loss 0.09936
+Round 41: train loss 0.05876, test loss 0.09902
+Round 42: train loss 0.05807, test loss 0.09871
+Round 43: train loss 0.05778, test loss 0.09854
+Round 44: train loss 0.05747, test loss 0.09844
+Round 45: train loss 0.05689, test loss 0.09887
+Round 46: train loss 0.05621, test loss 0.09936
+Round 47: train loss 0.05557, test loss 0.09888
+Round 48: train loss 0.05517, test loss 0.09960
+Round 49: train loss 0.05488, test loss 0.09922
+Round 50: train loss 0.05468, test loss 0.09909
+Round 51: train loss 0.05431, test loss 0.09931
+Round 52: train loss 0.05361, test loss 0.09950
+Round 53: train loss 0.05323, test loss 0.10009
+Round 54: train loss 0.05288, test loss 0.10065
+Round 55: train loss 0.05272, test loss 0.10075
+Round 56: train loss 0.05248, test loss 0.10090
+Round 57: train loss 0.05202, test loss 0.10039
+Round 58: train loss 0.05185, test loss 0.10057
+Round 59: train loss 0.05173, test loss 0.10044
+Round 60: train loss 0.05147, test loss 0.10047
+Round 61: train loss 0.05131, test loss 0.10047
+Round 62: train loss 0.05115, test loss 0.10057
+Round 63: train loss 0.05016, test loss 0.10071
+Round 64: train loss 0.04939, test loss 0.10155
+Round 65: train loss 0.04899, test loss 0.10186
+Round 66: train loss 0.04833, test loss 0.10226
+Round 67: train loss 0.04825, test loss 0.10235
+Round 68: train loss 0.04773, test loss 0.10284
+Round 69: train loss 0.04761, test loss 0.10301
+Round 70: train loss 0.04735, test loss 0.10304
+Round 71: train loss 0.04726, test loss 0.10319
+Round 72: train loss 0.04689, test loss 0.10353
+Round 73: train loss 0.04669, test loss 0.10413
+Round 74: train loss 0.04618, test loss 0.10447
+Round 75: train loss 0.04608, test loss 0.10464
+Round 76: train loss 0.04577, test loss 0.10494
+Round 77: train loss 0.04518, test loss 0.10547
+Round 78: train loss 0.04472, test loss 0.10604
+Round 79: train loss 0.04463, test loss 0.10626
+Round 80: train loss 0.04422, test loss 0.10634
+Round 81: train loss 0.04403, test loss 0.10672
+Round 82: train loss 0.04394, test loss 0.10659
+Round 83: train loss 0.04363, test loss 0.10691
+Round 84: train loss 0.04342, test loss 0.10709
+Round 85: train loss 0.04327, test loss 0.10761
+Round 86: train loss 0.04319, test loss 0.10748
+Round 87: train loss 0.04303, test loss 0.10771
+Round 88: train loss 0.04289, test loss 0.10761
+Round 89: train loss 0.04280, test loss 0.10787
+Round 90: train loss 0.04259, test loss 0.10815
+Round 91: train loss 0.04202, test loss 0.10833
+Round 92: train loss 0.04169, test loss 0.10845
+Round 93: train loss 0.04123, test loss 0.10878
+Round 94: train loss 0.04090, test loss 0.10960
+Round 95: train loss 0.04068, test loss 0.10974
+Round 96: train loss 0.04059, test loss 0.11008
+Round 97: train loss 0.04047, test loss 0.11080
+Round 98: train loss 0.04036, test loss 0.11100
+Round 99: train loss 0.04032, test loss 0.11091
+Round 100: train loss 0.04019, test loss 0.11149
+Fold accuracies: [0.9681 0.9361 0.9649 0.9649 0.9647 0.9551 0.9712 0.9359 0.9551 0.9583]
+XGBoost test accuracy: 0.9575
+Confusion matrix:
+[[559  21]
+ [ 36 724]]
+
+Naive Bayes Model Training...
+Fold accuracies: [0.6901 0.6837 0.6837 0.6869 0.6923 0.6731 0.6827 0.6635 0.7179 0.6571]
+Naive Bayes test accuracy: 0.6910
+Confusion matrix:
+[[179 401]
+ [ 13 747]]
+
+K-Nearest Neighbors Model Training...
+Fold accuracies: [0.9425 0.8946 0.9297 0.9233 0.9231 0.9199 0.9359 0.9071 0.9327 0.8846]
+K-Nearest Neighbors test accuracy: 0.9291
+Confusion matrix:
+[[540  40]
+ [ 55 705]]
+
+XGBoost Model Training...
+Round 1: train loss 0.47555, test loss 0.48188
+Round 2: train loss 0.35470, test loss 0.36571
+Round 3: train loss 0.27916, test loss 0.29324
+Round 4: train loss 0.22860, test loss 0.24454
+Round 5: train loss 0.19139, test loss 0.20804
+Round 6: train loss 0.16614, test loss 0.18375
+Round 7: train loss 0.14704, test loss 0.16535
+Round 8: train loss 0.13308, test loss 0.15263
+Round 9: train loss 0.12204, test loss 0.14216
+Round 10: train loss 0.11280, test loss 0.13279
+Round 11: train loss 0.10537, test loss 0.12750
+Round 12: train loss 0.09964, test loss 0.12124
+Round 13: train loss 0.09497, test loss 0.11713
+Round 14: train loss 0.09181, test loss 0.11428
+Round 15: train loss 0.08852, test loss 0.11218
+Round 16: train loss 0.08554, test loss 0.10955
+Round 17: train loss 0.08349, test loss 0.10744
+Round 18: train loss 0.08187, test loss 0.10752
+Round 19: train loss 0.07988, test loss 0.10657
+Round 20: train loss 0.07692, test loss 0.10549
+Round 21: train loss 0.07591, test loss 0.10468
+Round 22: train loss 0.07480, test loss 0.10380
+Round 23: train loss 0.07350, test loss 0.10309
+Round 24: train loss 0.07214, test loss 0.10317
+Round 25: train loss 0.07104, test loss 0.10322
+Round 26: train loss 0.07038, test loss 0.10238
+Round 27: train loss 0.06938, test loss 0.10150
+Round 28: train loss 0.06815, test loss 0.10124
+Round 29: train loss 0.06769, test loss 0.10050
+Round 30: train loss 0.06733, test loss 0.10015
+Round 31: train loss 0.06642, test loss 0.09951
+Round 32: train loss 0.06576, test loss 0.09912
+Round 33: train loss 0.06505, test loss 0.09916
+Round 34: train loss 0.06474, test loss 0.09864
+Round 35: train loss 0.06433, test loss 0.09843
+Round 36: train loss 0.06399, test loss 0.09801
+Round 37: train loss 0.06336, test loss 0.09819
+Round 38: train loss 0.06172, test loss 0.09939
+Round 39: train loss 0.06039, test loss 0.09869
+Round 40: train loss 0.05974, test loss 0.09936
+Round 41: train loss 0.05876, test loss 0.09902
+Round 42: train loss 0.05807, test loss 0.09871
+Round 43: train loss 0.05778, test loss 0.09854
+Round 44: train loss 0.05747, test loss 0.09844
+Round 45: train loss 0.05689, test loss 0.09887
+Round 46: train loss 0.05621, test loss 0.09936
+Round 47: train loss 0.05557, test loss 0.09888
+Round 48: train loss 0.05517, test loss 0.09960
+Round 49: train loss 0.05488, test loss 0.09922
+Round 50: train loss 0.05468, test loss 0.09909
+Round 51: train loss 0.05431, test loss 0.09931
+Round 52: train loss 0.05361, test loss 0.09950
+Round 53: train loss 0.05323, test loss 0.10009
+Round 54: train loss 0.05288, test loss 0.10065
+Round 55: train loss 0.05272, test loss 0.10075
+Round 56: train loss 0.05248, test loss 0.10090
+Round 57: train loss 0.05202, test loss 0.10039
+Round 58: train loss 0.05185, test loss 0.10057
+Round 59: train loss 0.05173, test loss 0.10044
+Round 60: train loss 0.05147, test loss 0.10047
+Round 61: train loss 0.05131, test loss 0.10047
+Round 62: train loss 0.05115, test loss 0.10057
+Round 63: train loss 0.05016, test loss 0.10071
+Round 64: train loss 0.04939, test loss 0.10155
+Round 65: train loss 0.04899, test loss 0.10186
+Round 66: train loss 0.04833, test loss 0.10226
+Round 67: train loss 0.04825, test loss 0.10235
+Round 68: train loss 0.04773, test loss 0.10284
+Round 69: train loss 0.04761, test loss 0.10301
+Round 70: train loss 0.04735, test loss 0.10304
+Round 71: train loss 0.04726, test loss 0.10319
+Round 72: train loss 0.04689, test loss 0.10353
+Round 73: train loss 0.04669, test loss 0.10413
+Round 74: train loss 0.04618, test loss 0.10447
+Round 75: train loss 0.04608, test loss 0.10464
+Round 76: train loss 0.04577, test loss 0.10494
+Round 77: train loss 0.04518, test loss 0.10547
+Round 78: train loss 0.04472, test loss 0.10604
+Round 79: train loss 0.04463, test loss 0.10626
+Round 80: train loss 0.04422, test loss 0.10634
+Round 81: train loss 0.04403, test loss 0.10672
+Round 82: train loss 0.04394, test loss 0.10659
+Round 83: train loss 0.04363, test loss 0.10691
+Round 84: train loss 0.04342, test loss 0.10709
+Round 85: train loss 0.04327, test loss 0.10761
+Round 86: train loss 0.04319, test loss 0.10748
+Round 87: train loss 0.04303, test loss 0.10771
+Round 88: train loss 0.04289, test loss 0.10761
+Round 89: train loss 0.04280, test loss 0.10787
+Round 90: train loss 0.04259, test loss 0.10815
+Round 91: train loss 0.04202, test loss 0.10833
+Round 92: train loss 0.04169, test loss 0.10845
+Round 93: train loss 0.04123, test loss 0.10878
+Round 94: train loss 0.04090, test loss 0.10960
+Round 95: train loss 0.04068, test loss 0.10974
+Round 96: train loss 0.04059, test loss 0.11008
+Round 97: train loss 0.04047, test loss 0.11080
+Round 98: train loss 0.04036, test loss 0.11100
+Round 99: train loss 0.04032, test loss 0.11091
+Round 100: train loss 0.04019, test loss 0.11149
+Fold accuracies: [0.9681 0.9361 0.9649 0.9649 0.9647 0.9551 0.9712 0.9359 0.9551 0.9583]
+XGBoost test accuracy: 0.9575
+Confusion matrix:
+[[559  21]
+ [ 36 724]]
+Saved: confusion_Naive Bayes.png
+Saved: confusion_K-Nearest Neighbors.png
+Saved: confusion_XGBoost.png
+Saved: roc_Naive Bayes.png
+Saved: roc_K-Nearest Neighbors.png
+Saved: roc_XGBoost.png
+
+Cross-Validation and Test Results:
+
+Naive Bayes Model Performance:
+Accuracy: 0.6910
+Precision: 0.6507
+Recall: 0.9829
+F1 Score: 0.7830
+ROC AUC: 0.6520
+CV Mean Accuracy: 0.6831
+CV Std Dev: 0.0159
+
+K-Nearest Neighbors Model Performance:
+Accuracy: 0.9291
+Precision: 0.9463
+Recall: 0.9276
+F1 Score: 0.9369
+ROC AUC: 0.9740
+CV Mean Accuracy: 0.9193
+CV Std Dev: 0.0176
+
+XGBoost Model Performance:
+Accuracy: 0.9575
+Precision: 0.9718
+Recall: 0.9526
+F1 Score: 0.9621
+ROC AUC: 0.9928
+CV Mean Accuracy: 0.9574
+CV Std Dev: 0.0118
