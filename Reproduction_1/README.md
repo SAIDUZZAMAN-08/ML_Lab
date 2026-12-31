@@ -40,10 +40,17 @@ Test loss: A 0.046, B 0.049. Final training accuracy: A 99.27, B 99.44.
 
 **5. Overfitting.** Fig. 7 of the paper shows validation loss rising while training loss falls.
 
-**6. Our accuracy.** A is 1.42 points and B is 0.98 points below the reported 99.92%. Neither run supports that figure as a test accuracy.
+**6. Our accuracy.** A is 1.42 points and B is 0.98 points below the reported 99.92%. Neither run supports that figure as a test accuracy. 99.92% is also the highest accuracy possible on the training data: 10 of the 12,024 training apps have exactly the same 215 features as an app of the other class, so at least 10 must be misclassified (`checks/accuracy_check.py`).
 
-**7. Our A against the authors' output.** A made 45 errors on 3,007 test apps (35 false positives, 10 false negatives), compared with 24 (15 and 9) in the authors' output. The gap is mainly in false positives, which lowers precision. A likely reason is that the authors' saved model had already been trained before the logged run: its first epoch shows 99.92% training accuracy, while ours reached 99.27% after 5 epochs. Library versions may also contribute. We have not tested either explanation.
+**7. Our A against the authors' output.** A made 45 errors on 3,007 test apps (35 false positives, 10 false negatives), compared with 24 (15 and 9) in the authors' output. The gap is mainly in false positives, which lowers precision. `checks/accuracy_check.py` re-runs the authors' network 10 times on a CPU:
+- On our split, with five different seeds, it made 23 to 27 errors after 5 epochs (99.10–99.24% accuracy). The same code, split and seed made 26 errors on a CPU and 45 in our GPU run, so the environment alone changes the result.
+- On five other random splits it made 36 to 54 errors (98.20–98.80%). The authors did not fix the split, so their test set differs from ours.
+- Training for 30 epochs gave 98.67–99.40% test accuracy. No run reached 99.92%.
+
+So the gap between our 45 errors and the authors' 24 is within the normal spread between runs and splits. The authors' logged run starts at 99.92% training accuracy in epoch 1, the highest possible on this data (item 6), while a new model starts at 96.40% (our log). This supports the view that their model had already been trained before the logged run.
 
 **8. Our CNN.** B made 32 errors (18 false positives, 14 false negatives). It did better than A on accuracy, precision and F1-score, and slightly worse on recall. This is one run of each, with different epochs and training set sizes, so it does not show that CNNs are better for this data.
 
 **9. Loss.** The paper's 0.08 equals 100 minus its accuracy (its Table 2 follows this for every method), so we do not compare it with our cross-entropy loss.
+
+**10. Test apps already seen in training.** Drebin-215 has only 7,256 distinct feature rows among its 15,031 apps. In our split, 1,891 of the 3,007 test apps (62.9%) have exactly the same 215 features as at least one training app. On those apps A is 99.63% and B is 99.89% accurate. On the other 1,116 test apps, A is 96.59% and B is 97.31% accurate. The reported accuracies therefore mix recognising repeated feature rows with handling new ones.

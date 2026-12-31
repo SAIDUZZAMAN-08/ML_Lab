@@ -1,0 +1,38 @@
+Python 3.13.18 | TensorFlow 2.22.1 | sklearn 1.10.0 | GPUs 0
+
+1. Test apps identical to a training app
+1891 of 3007 test apps (62.9%) | distinct rows in the data: 7256 of 15031
+A_authors_code: all 98.50 | identical 99.63 (7 errors) | new 96.59 (38 errors in 1116)
+B_paper_cnn: all 98.94 | identical 99.89 (2 errors) | new 97.31 (30 errors in 1116)
+
+2. Highest accuracy possible on the training part
+10 of 12024 training apps must be wrong, so the maximum is 99.92%
+Apps with none of the 215 features: 385 (377 benign, 8 malware)
+
+3. Authors' dense network, repeated
+split=0  seed=0  epochs=5  train_accuracy=99.23  test_accuracy=99.14  false_positives=8  false_negatives=18  errors=26
+split=0  seed=0  epochs=30  train_accuracy=99.89  test_accuracy=99.30  false_positives=7  false_negatives=14  errors=21
+split=0  seed=1  epochs=5  train_accuracy=99.28  test_accuracy=99.10  false_positives=10  false_negatives=17  errors=27
+split=0  seed=1  epochs=30  train_accuracy=99.92  test_accuracy=99.27  false_positives=12  false_negatives=10  errors=22
+split=0  seed=2  epochs=5  train_accuracy=99.28  test_accuracy=99.10  false_positives=11  false_negatives=16  errors=27
+split=0  seed=2  epochs=30  train_accuracy=99.92  test_accuracy=99.37  false_positives=11  false_negatives=8  errors=19
+split=0  seed=3  epochs=5  train_accuracy=99.28  test_accuracy=99.24  false_positives=12  false_negatives=11  errors=23
+split=0  seed=3  epochs=30  train_accuracy=99.91  test_accuracy=99.40  false_positives=7  false_negatives=11  errors=18
+split=0  seed=4  epochs=5  train_accuracy=99.28  test_accuracy=99.17  false_positives=10  false_negatives=15  errors=25
+split=0  seed=4  epochs=30  train_accuracy=99.92  test_accuracy=99.27  false_positives=11  false_negatives=11  errors=22
+split=1  seed=1  epochs=5  train_accuracy=99.31  test_accuracy=98.20  false_positives=41  false_negatives=13  errors=54
+split=1  seed=1  epochs=30  train_accuracy=99.92  test_accuracy=98.74  false_positives=22  false_negatives=16  errors=38
+split=2  seed=2  epochs=5  train_accuracy=99.38  test_accuracy=98.80  false_positives=15  false_negatives=21  errors=36
+split=2  seed=2  epochs=30  train_accuracy=99.92  test_accuracy=98.90  false_positives=12  false_negatives=21  errors=33
+split=3  seed=3  epochs=5  train_accuracy=99.39  test_accuracy=98.44  false_positives=28  false_negatives=19  errors=47
+split=3  seed=3  epochs=30  train_accuracy=99.92  test_accuracy=98.67  false_positives=16  false_negatives=24  errors=40
+split=4  seed=4  epochs=5  train_accuracy=99.28  test_accuracy=98.74  false_positives=11  false_negatives=27  errors=38
+split=4  seed=4  epochs=30  train_accuracy=99.93  test_accuracy=98.87  false_positives=8  false_negatives=26  errors=34
+split=5  seed=5  epochs=5  train_accuracy=99.35  test_accuracy=98.60  false_positives=20  false_negatives=22  errors=42
+split=5  seed=5  epochs=30  train_accuracy=99.91  test_accuracy=99.04  false_positives=9  false_negatives=20  errors=29
+
+       train_accuracy               test_accuracy               errors        
+                 mean    min    max          mean    min    max   mean min max
+epochs                                                                        
+5               99.31  99.23  99.39         98.85  98.20  99.24   34.5  23  54
+30              99.91  99.89  99.93         99.08  98.67  99.40   27.6  18  40
