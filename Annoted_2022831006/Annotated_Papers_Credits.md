@@ -17,4 +17,3 @@ Please cite the original papers, not this repository, and get the official versi
 
 The annotations are our own reading for a course project. They are not the authors' views. The summary of what we found is in `Comparative Analysis.pdf` and `Datasets and Evaluation.pdf`.
 
-If you are an author or publisher and want a file removed, please open an issue and we will take it down.
