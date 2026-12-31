@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datasets and Evaluation in Android Malware Detection (2023–2026)</title>
+<style>
+  @page { size: Letter; margin: 2.54cm; }
+  body { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 11pt; line-height: 1.4; color: #000; }
+  h1 { font-size: 22pt; margin: 0 0 12pt 0; line-height: 1.2; }
+  h2 { font-size: 15pt; margin: 18pt 0 8pt 0; }
+  h3 { font-size: 11pt; margin: 14pt 0 6pt 0; }
+  p { margin: 0 0 9pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 12pt 0; }
+  th, td { text-align: left; vertical-align: middle; padding: 6pt 8pt 6pt 0; }
+  th { font-weight: bold; padding-bottom: 10pt; }
+  tr { page-break-inside: avoid; }
+  td.name { font-weight: bold; }
+  .frac { display: inline-block; vertical-align: middle; text-align: center; font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; font-size: 9.5pt; }
+  .frac span { display: block; padding: 0 2pt; }
+  .frac span.num { border-bottom: 0.8pt solid #000; }
+  ul { margin: 0 0 9pt 0; padding-left: 24pt; }
+  li { margin-bottom: 2pt; }
+  .note { font-size: 9.5pt; }
+</style>
+</head>
+<body>
+
+<h1>Datasets and Evaluation in Android Malware Detection (2023–2026)</h1>
+<p>This section examines the major public datasets used in Android malware detection research, the evaluation metrics used to measure model performance, and how researchers apply these datasets and metrics.</p>
+
+<h2>1. Public datasets used in Android malware research</h2>
+<p>Researchers use different datasets to train and evaluate malware detection models. These datasets contain benign and malicious Android applications, extracted features, application permissions, API calls, or dynamic execution behaviours.</p>
+
+<h3>1.1 Major public datasets</h3>
+<table>
+  <colgroup><col style="width:24%"><col style="width:40%"><col style="width:36%"></colgroup>
+  <tr><th>Dataset</th><th>Main characteristics</th><th>Research application</th></tr>
+  <tr><td class="name">Drebin (2014)</td><td>5,560 malware applications from 179 families; includes 123,453 benign apps in the original evaluation corpus. Many papers use the smaller Drebin-215 subset (15,036 apps: 5,560 malware and 9,476 benign, with 215 features).</td><td>Static analysis, permission-based detection, API features, and malware classification.</td></tr>
+  <tr><td class="name">AMD (2017)</td><td>24,553 malware samples belonging to 71 families.</td><td>Malware family classification, feature extraction, and deep learning.</td></tr>
+  <tr><td class="name">CIC-AndMal2017</td><td>10,854 applications: 4,354 malware and 6,500 benign. Includes four malware categories.</td><td>Network traffic analysis and dynamic malware detection.</td></tr>
+  <tr><td class="name">CICMalDroid2020</td><td>17,341 collected Android samples, with static and dynamic analysis information.</td><td>Malware category classification and semi-supervised learning.</td></tr>
+  <tr><td class="name">CCCS-CIC-AndMal-2020</td><td>400,000 applications: 200,000 benign and 200,000 malware, covering 14 malware categories and 191 families.</td><td>Large-scale malware detection and multi-class classification.</td></tr>
+  <tr><td class="name">KronoDroid</td><td>Hybrid dataset containing static and dynamic features, timestamps, and malware family labels.</td><td>Temporal malware detection, concept drift analysis, and hybrid classification.</td></tr>
+  <tr><td class="name">AndroZoo</td><td>Continuously expanding repository of Android applications collected from different sources, including Google Play.</td><td>Large-scale malware detection, APK analysis, and malware/benign sample collection.</td></tr>
+</table>
+
+<p><b>Important characteristics and differences:</b></p>
+<p><b>1. Drebin:</b> One of the most frequently used benchmark datasets. It is particularly useful for static analysis because it provides features such as permissions, API calls, intents, and network addresses. However, its samples are relatively old (2010–2012).</p>
+<p><b>2. AMD:</b> Contains a large collection of malware samples from different families, making it useful for studying malware family classification rather than only binary detection.</p>
+<p><b>3. CIC-AndMal2017:</b> Includes applications executed on real Android devices. It provides network traffic information and supports dynamic analysis, making it useful for studying runtime malware behaviour.</p>
+<p><b>4. CICMalDroid2020:</b> Provides static features, dynamic features, system calls, Binder calls, and network traffic information. It supports both malware detection and classification into categories such as Adware, Banking, SMS malware, Riskware, and Benign.</p>
+<p><b>5. CCCS-CIC-AndMal-2020:</b> A large-scale dataset with 400,000 applications and 191 malware families. It is particularly useful for evaluating feature selection and classification methods on larger datasets.</p>
+<p><b>6. KronoDroid:</b> Provides 489 static and dynamic features and timestamps covering the period 2008–2020. It is particularly important for studying how malware evolves over time and how model performance changes as new malware appears.</p>
+<p><b>7. AndroZoo:</b> Unlike a fixed benchmark dataset, AndroZoo is a continuously updated repository. Researchers select applications and determine their labels using antivirus detection information.</p>
+
+<p style="margin-top:16pt"><b>Examples of how the collected papers use these datasets:</b></p>
+<p class="note">The # column gives the paper's number in our paper list and taxonomy, as in the Comparative Analysis.</p>
+<table>
+  <colgroup><col style="width:5%"><col style="width:37%"><col style="width:24%"><col style="width:34%"></colgroup>
+  <tr><th>#</th><th>Paper</th><th>Dataset</th><th>Research purpose</th></tr>
+  <tr><td>2</td><td>AMDDLmodel, Aamir et al. (2024)</td><td>Drebin-215 subset</td><td>CNN-based Android malware detection using extracted features.</td></tr>
+  <tr><td>4</td><td>Image-based detection and classification, Aldini and Petrelli (2024)</td><td>Drebin, AndroZoo</td><td>Image-based malware detection and classification using CNN models.</td></tr>
+  <tr><td>6</td><td>Meta-learning for multi-family Android malware classification, Li et al. (2024)</td><td>Drebin, AMD</td><td>Few-shot and zero-day malware family classification.</td></tr>
+  <tr><td>10</td><td>Static Analysis Based Malware Detection for Zero-Day Attacks, Sara and Hossain (2023)</td><td>Drebin</td><td>Static feature-based zero-day malware detection.</td></tr>
+  <tr><td>14</td><td>FSSDroid, Polatidis et al. (2024)</td><td>KronoDroid, CCCS-CIC-AndMal-2020</td><td>Feature subset selection to reduce feature dimensions.</td></tr>
+  <tr><td>15</td><td>Attention-Based Approach, Ghourabi (2024)</td><td>CCCS-CIC-AndMal-2020</td><td>Attention-based feature selection and LightGBM classification.</td></tr>
+  <tr><td>17</td><td>Effective ML-Based Android Malware Detection, Alhogail and Alharbi (2025)</td><td>CICMalDroid2020</td><td>Malware detection and category classification.</td></tr>
+  <tr><td>27</td><td>Hybrid Analysis Method, Shi et al. (2025)</td><td>CIC-AndMal2017</td><td>Classification using static and dynamic features.</td></tr>
+</table>
+<p>This shows that researchers use different datasets depending on their research objectives. Drebin is frequently used for static feature-based experiments, whereas CICMalDroid2020, CIC-AndMal2017, and KronoDroid support research involving dynamic or hybrid analysis.</p>
+
+<h2>2. Evaluation metrics used in Android malware detection</h2>
+<p>Evaluation metrics measure how effectively a machine learning or deep learning model distinguishes malicious applications from benign applications.</p>
+<p>The most commonly used metrics are Accuracy, Precision, Recall, F1-score, False Positive Rate (FPR), and AUC-ROC.</p>
+
+<h3>2.1 Confusion matrix</h3>
+<p>A confusion matrix is used to understand the correct and incorrect predictions made by a classification model.</p>
+<table style="width:70%">
+  <tr><th>Actual / Predicted</th><th>Malware</th><th>Benign</th></tr>
+  <tr><td>Malware</td><td>True Positive (TP)</td><td>False Negative (FN)</td></tr>
+  <tr><td>Benign</td><td>False Positive (FP)</td><td>True Negative (TN)</td></tr>
+</table>
+<ul>
+  <li><b>TP:</b> Malware correctly identified as malware.</li>
+  <li><b>TN:</b> Benign applications correctly identified as benign.</li>
+  <li><b>FP:</b> Benign applications incorrectly identified as malware.</li>
+  <li><b>FN:</b> Malware incorrectly identified as benign.</li>
+</ul>
+
+<h3>2.2 Common evaluation metrics and formulas</h3>
+<table>
+  <colgroup><col style="width:25%"><col style="width:27%"><col style="width:48%"></colgroup>
+  <tr><th>Metric</th><th>Formula</th><th>Purpose</th></tr>
+  <tr><td>Accuracy</td><td><span class="frac"><span class="num">TP+TN</span><span>TP+TN+FP+FN</span></span></td><td>Measures the overall percentage of correct predictions.</td></tr>
+  <tr><td>Precision</td><td><span class="frac"><span class="num">TP</span><span>TP+FP</span></span></td><td>Measures how many applications predicted as malware are actually malware.</td></tr>
+  <tr><td>Recall (TPR)</td><td><span class="frac"><span class="num">TP</span><span>TP+FN</span></span></td><td>Measures how many actual malware applications are successfully detected.</td></tr>
+  <tr><td>F1-score</td><td>2 × <span class="frac"><span class="num">Precision×Recall</span><span>Precision+Recall</span></span></td><td>Balances precision and recall.</td></tr>
+  <tr><td>False Positive Rate (FPR)</td><td><span class="frac"><span class="num">FP</span><span>FP+TN</span></span></td><td>Measures how often benign applications are incorrectly flagged as malware.</td></tr>
+  <tr><td>Specificity (TNR)</td><td><span class="frac"><span class="num">TN</span><span>TN+FP</span></span></td><td>Measures how effectively the model identifies benign applications.</td></tr>
+  <tr><td>AUC-ROC</td><td>Area under the ROC curve</td><td>Measures how well the model distinguishes malware from benign applications across classification thresholds.</td></tr>
+</table>
+
+<h3>2.3 Explanation of the most important metrics</h3>
+<p><b>1. Accuracy</b></p>
+<p>Accuracy measures the overall correctness of the model.</p>
+<p>A high accuracy indicates that the model correctly classifies most applications. However, accuracy alone can be misleading when a dataset contains significantly more benign applications than malware applications.</p>
+<p><b>2. Precision</b></p>
+<p>Precision measures the reliability of malware predictions.</p>
+<p>For example, high precision means that when a model identifies an application as malicious, it is likely to be genuinely malicious.</p>
+<p><b>3. Recall</b></p>
+<p>Recall measures the model's ability to detect actual malware.</p>
+<p>A high recall means that the model misses fewer malicious applications.</p>
+<p><b>4. F1-score</b></p>
+<p>F1-score combines precision and recall into a single measurement.</p>
+<p>It is particularly useful when both false alarms and undetected malware are important.</p>
+<p><b>5. False Positive Rate (FPR)</b></p>
+<p>FPR measures the percentage of benign applications incorrectly classified as malware.</p>
+<p>A lower FPR is desirable because excessive false alarms can reduce user trust in a malware detection system.</p>
+<p><b>6. AUC-ROC</b></p>
+<p>AUC-ROC measures the ability of a model to distinguish between malware and benign applications at different classification thresholds.</p>
+<p>A value closer to 1 indicates better discrimination.</p>
+
+<h2>3. How research papers use evaluation metrics</h2>
+<p>Different research papers select metrics according to their objectives.</p>
+<table>
+  <colgroup><col style="width:5%"><col style="width:35%"><col style="width:22%"><col style="width:38%"></colgroup>
+  <tr><th>#</th><th>Research paper</th><th>Dataset</th><th>Reported evaluation results</th></tr>
+  <tr><td>2</td><td>AMDDLmodel, Aamir et al. (2024)</td><td>Drebin-215 subset</td><td>Accuracy: 99.92%, Precision: 98.61%, Recall: 99.16%, F1: 98.88%. The paper's own confusion matrix gives 99.27% accuracy, and our reproduction obtained 98.50% (authors' code) and 98.94% (our CNN).</td></tr>
+  <tr><td>1</td><td>Machine Learning-Driven Android Malware Detection, Sarvesvaraan et al. (2025)</td><td>Android_Malware_Benign.csv</td><td>Accuracy: 96.04%, Precision: 97.07% (XGBoost). Our reproduction obtained 95.75% accuracy.</td></tr>
+</table>
+<p>These examples demonstrate that researchers report multiple metrics to evaluate different aspects of their models rather than relying exclusively on accuracy. They also show that reported numbers are not always confirmed by the paper's own figures or by reproduction.</p>
+
+<h3>3.1 Metrics according to research objectives</h3>
+<table>
+  <colgroup><col style="width:42%"><col style="width:58%"></colgroup>
+  <tr><th>Research objective</th><th>Important metrics</th></tr>
+  <tr><td>Binary malware detection</td><td>Accuracy, Precision, Recall, F1-score</td></tr>
+  <tr><td>Malware family classification</td><td>Accuracy, Macro-F1, Weighted-F1, Confusion Matrix</td></tr>
+  <tr><td>Zero-day malware detection</td><td>Recall, F1-score, FPR, AUC-ROC</td></tr>
+  <tr><td>Imbalanced dataset classification</td><td>Precision, Recall, F1-score, PR-AUC, MCC</td></tr>
+  <tr><td>Static and dynamic hybrid detection</td><td>Accuracy, Precision, Recall, F1-score, AUC-ROC</td></tr>
+  <tr><td>Real-time malware detection</td><td>Detection rate, FPR, processing time, resource consumption</td></tr>
+  <tr><td>Temporal malware detection</td><td>F1-score, detection rate, performance over time</td></tr>
+</table>
+
+<h2>4. Research observations and limitations</h2>
+<p>Based on the collected papers and supporting literature, several important observations can be identified.</p>
+<p><b>1. Dataset diversity</b></p>
+<p>Researchers use different datasets depending on their analysis methods. Static analysis papers frequently use Drebin, whereas hybrid and dynamic analysis research uses datasets such as CICMalDroid2020, CIC-AndMal2017, and KronoDroid.</p>
+<p><b>2. Outdated datasets</b></p>
+<p>Drebin contains applications collected during 2010–2012. Although it remains a popular benchmark, it does not fully represent contemporary Android malware. Newer datasets and temporally separated evaluation are important for assessing real-world effectiveness. Our reproduction also found that 62.9% of test apps in a random split of the Drebin-215 subset have exactly the same features as a training app, which inflates reported results.</p>
+<p><b>3. Dataset imbalance</b></p>
+<p>Some malware datasets contain significantly more benign applications than malicious applications. Consequently, high accuracy does not necessarily mean that a model detects malware effectively. Precision, recall, F1-score, and MCC provide additional insight.</p>
+<p><b>4. Lack of consistent evaluation</b></p>
+<p>Different papers use different datasets, train-test splits, preprocessing techniques, and evaluation metrics. Therefore, comparing reported accuracy values across papers does not necessarily provide a fair comparison.</p>
+<p><b>5. Reproducibility</b></p>
+<p>Some papers use custom datasets or datasets with restricted APK access. This makes reproducing their experiments more difficult than using publicly available feature-based datasets. Even with public data and released code, the two papers we re-ran (#1 and #2) gave lower results than reported.</p>
+
+<h2>5. Overall conclusion</h2>
+<p>Android malware detection research relies on several public datasets with different characteristics, including static features, dynamic behaviours, network traffic, malware families, and temporal information. Drebin remains a frequently used benchmark for static analysis, while CICMalDroid2020, CCCS-CIC-AndMal-2020, CIC-AndMal2017, and KronoDroid provide additional opportunities for category classification, dynamic analysis, hybrid detection, and temporal evaluation.</p>
+<p>Accuracy, Precision, Recall, F1-score, FPR, and AUC-ROC are among the most frequently used evaluation metrics. However, no single metric can fully describe the effectiveness of a malware detection system. A combination of classification metrics, appropriate dataset selection, and realistic evaluation strategies is necessary to establish reliable and reproducible research results.</p>
+
+</body>
+</html>

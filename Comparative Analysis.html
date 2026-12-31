@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comparative Analysis of Key Papers in Android Malware Detection (2023–2026)</title>
+<style>
+  @page { size: A4; margin: 2cm 2cm 2cm 2cm; }
+  body { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 11pt; line-height: 1.35; color: #000; }
+  h1 { font-size: 20pt; margin: 0 0 14pt 0; line-height: 1.2; }
+  h2 { font-size: 15pt; margin: 18pt 0 8pt 0; }
+  h3 { font-size: 12pt; margin: 12pt 0 4pt 0; }
+  p { margin: 0 0 8pt 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.5pt; line-height: 1.2; margin: 4pt 0 6pt 0; }
+  th, td { border: 0.6pt solid #000; padding: 1.5pt 3pt; vertical-align: top; text-align: left; }
+  th { font-weight: bold; }
+  tr { page-break-inside: avoid; }
+  .note { font-size: 8.5pt; margin: 0 0 8pt 0; }
+  ul { margin: 0 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  .page2 { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>Comparative Analysis of Key Papers in Android Malware Detection (2023–2026)</h1>
+
+<h2>1. Introduction</h2>
+<p>This section compares 11 key papers from our collection of 27. We chose them to cover all five families of our taxonomy, every year from 2023 to 2026, and the most widely used public datasets. Each chosen paper reports a clear headline result.</p>
+<p>Numbers are the authors' own reported results, taken from each paper's abstract or main text. Where a paper gives different numbers in different places, the table shows both. The # column gives the paper's number in our paper list and taxonomy.</p>
+
+<h2>2. Comparison table</h2>
+<table>
+  <colgroup>
+    <col style="width:3.5%"><col style="width:15%"><col style="width:11%"><col style="width:16.5%"><col style="width:20.5%"><col style="width:10%"><col style="width:13.5%">
+  </colgroup>
+  <tr><th>#</th><th>Paper (year)</th><th>Family</th><th>Dataset</th><th>Method</th><th>Metric</th><th>Reported result</th></tr>
+  <tr><td>7</td><td>Zhu et al. (2023)</td><td>C1. CNN</td><td>Own collection: 2,507 malware, 1,417 benign</td><td>DEX file converted to RGB image; MADRF-CNN</td><td>Accuracy</td><td>96.9%</td></tr>
+  <tr><td>10</td><td>Sara and Hossain (2023)</td><td>E. Learning settings</td><td>Drebin, with zero-day malware scenario</td><td>Single and combined static features; ML and multi-view DL</td><td>F1-score (zero-day)</td><td>96%</td></tr>
+  <tr><td>2</td><td>AMDDLmodel, Aamir et al. (2024)</td><td>C1. CNN</td><td>Drebin-215 subset (15,036 apps: 5,560 malware, 9,476 benign; 215 features)</td><td>CNN on static features</td><td>Accuracy</td><td>99.92% (the paper's own confusion matrix gives 99.27%)</td></tr>
+  <tr><td>15</td><td>Ghourabi (2024)</td><td>B. Feature selection</td><td>CCCS-CIC-AndMal-2020 (5,911 features)</td><td>Attention-based feature selection, then optimized LightGBM</td><td>Accuracy (binary)</td><td>98.71% with 300 features (98.64% with all)</td></tr>
+  <tr><td>18</td><td>PermDroid, Mahindru et al. (2024)</td><td>B. Feature selection</td><td>About half a million apps collected by the authors</td><td>t-test and logistic regression feature selection; ensembles and neural network</td><td>Accuracy</td><td>98.8%</td></tr>
+  <tr><td>1</td><td>Sarvesvaraan et al. (2025)</td><td>A. Classical ML</td><td>Android_Malware_Benign.csv (4,464 apps in released file)</td><td>XGBoost, Naive Bayes, KNN with SMOTE</td><td>Accuracy / Precision</td><td>96.04% / 97.07% (XGBoost)</td></tr>
+  <tr><td>16</td><td>Sharma et al., MWHFST (2025)</td><td>B. Feature selection</td><td>KronoDroid</td><td>Multi-wrapper hybrid feature selection with ML classifiers</td><td>Accuracy</td><td>98.8% detection, 88% categorization (31 features)</td></tr>
+  <tr><td>17</td><td>Alhogail and Alharbi (2025)</td><td>A. Classical ML</td><td>CICMalDroid2020</td><td>Two-step ML: detect, then categorize; chi-squared and SFM feature selection; random forest</td><td>Accuracy</td><td>97.82% detection, 96.09% categorization</td></tr>
+  <tr><td>26</td><td>El-Hajj (2025)*</td><td>C3. Combined</td><td>Microsoft Malware Classification Challenge, VirusShare, Malimg (Windows)</td><td>Static and dynamic features fused with attention</td><td>Accuracy / AUC-ROC</td><td>92% / 0.96 (static only 87%, dynamic only 83%)</td></tr>
+  <tr><td>12</td><td>Rahman et al. (2026)</td><td>E. Learning settings</td><td>CICMalDroid2020</td><td>Federated learning with DNN clients and FedAvg</td><td>Accuracy</td><td>95.86% in abstract; 96.59% in main text</td></tr>
+  <tr><td>21</td><td>Soni et al. (2026)</td><td>A. Classical ML</td><td>Drebin</td><td>Random forest on permissions and API features; 20-fold CV</td><td>Accuracy / AUC</td><td>98.94% / 0.9993</td></tr>
+</table>
+<p class="note">* El-Hajj (2025) studies Windows PE malware, not Android. We include it only as an example of combining static and dynamic features. Its numbers cannot be compared with the Android rows, and the author labels two of its figures as hypothetical.</p>
+
+<h2>3. Our reproductions against the reported results</h2>
+<p>We re-ran two of these papers. Our numbers are lower than the reported ones in both cases, which affects how far the table above can be trusted.</p>
+<table>
+  <colgroup>
+    <col style="width:3.5%"><col style="width:16%"><col style="width:15%"><col style="width:19%"><col style="width:46.5%">
+  </colgroup>
+  <tr><th>#</th><th>Paper</th><th>Reported</th><th>Our result</th><th>Main reason for the gap</th></tr>
+  <tr><td>2</td><td>AMDDLmodel (2024)</td><td>99.92% accuracy</td><td>98.50% (authors' code), 98.94% (our CNN)</td><td>99.92% is a training accuracy in the authors' output; their saved test result is 99.20%. The paper's own confusion matrix (Fig 5) also gives only 99.27%. The released code is a dense network, not the CNN described.</td></tr>
+  <tr><td>1</td><td>Sarvesvaraan et al. (2025)</td><td>96.04% (XGBoost), 85.82% (KNN)</td><td>95.75% (XGBoost), 92.91% (KNN)</td><td>XGBoost and Naive Bayes reproduce. The paper's KNN result matches only k = 525, while the released code uses k = 5.</td></tr>
+</table>
+
+<h2>4. How methods have changed over time</h2>
+<h3>2023: Images and zero-day evaluation</h3>
+<p>Zhu et al. turned the app's DEX file into an image so a CNN could learn features without manual feature engineering. Sara and Hossain tested static features and multi-view deep learning on zero-day malware, showing early interest in malware not seen in training.</p>
+<h3>2024: Deep learning on static features, and feature selection</h3>
+<p>AMDDLmodel applied a CNN to the 215 Drebin features. In the same year, Ghourabi and PermDroid focused on choosing fewer features: Ghourabi kept 300 of 5,911 features and cut training time from 80 to 28 seconds, and PermDroid selected features from about half a million apps.</p>
+<h3>2025: Smaller feature sets, categorization and hybrid analysis</h3>
+<p>MWHFST reached 98.8% with only 31 features. Alhogail and Alharbi added a second step that assigns each malware app to a category, such as adware or banking trojan. El-Hajj combined static and dynamic features and showed the combination beat either one alone (92% against 87% and 83%), though on Windows malware rather than Android apps. Classical models such as XGBoost and random forest remained strong baselines.</p>
+<h3>2026: Privacy and lightweight models</h3>
+<p>Rahman et al. used federated learning so that app data stays on users' devices, at 95.86% accuracy (96.59% in the main text). Soni et al. returned to a simple random forest on Drebin and reported 98.94%, showing that a classical model can match deep learning on this dataset.</p>
+
+<h2>5. Key observations</h2>
+<ul>
+  <li><b>Results cannot be ranked directly.</b> The 11 papers use at least eight different datasets, from 4,464 apps to about half a million, and one of them (El-Hajj) is not about Android at all. A higher number in the table does not mean a better method.</li>
+  <li><b>Drebin results are the highest.</b> AMDDLmodel (99.92%) and Soni et al. (98.94%) both use Drebin, whose apps date from 2010–2012. Our reproduction found that 62.9% of test apps in a random split of the Drebin-215 subset have exactly the same features as a training app.</li>
+  <li><b>Accuracy dominates.</b> Ten of the 11 papers headline accuracy; only Sara and Hossain lead with F1-score. Only El-Hajj and Soni et al. give AUC in their abstracts. On imbalanced data, accuracy alone can hide poor malware detection.</li>
+  <li><b>Feature selection keeps accuracy with far fewer features.</b> Ghourabi, PermDroid and MWHFST all report equal or better accuracy after reducing features. Our Gap 6 experiment shows this can partly come from more test apps becoming identical to training apps.</li>
+  <li><b>Tasks are getting harder.</b> Newer papers add categorization (MWHFST 88%, Alhogail 96.09%), hybrid features or privacy, and their reported numbers are often lower than pure detection on Drebin.</li>
+  <li><b>Reported numbers do not always reproduce.</b> Both papers we re-ran reported more than we could obtain with their released code and data. Some papers also disagree with themselves: AMDDLmodel's confusion matrix gives 99.27% rather than 99.92%, and Rahman et al. report 95.86% in the abstract but 96.59% in the main text.</li>
+</ul>
+
+<h2>6. Conclusion</h2>
+<p>Between 2023 and 2026 the field moved from CNNs on images and static features, through feature selection, to hybrid analysis, categorization and privacy-preserving training. Headline detection results for the Android papers stay between about 96% and 99.92% throughout (the one Windows paper reports 92%), but because datasets, splits and metrics differ, these numbers show what each method achieved in its own setting rather than which method is best. Our reproductions suggest the reported numbers should be read as upper bounds.</p>
+
+</body>
+</html>
